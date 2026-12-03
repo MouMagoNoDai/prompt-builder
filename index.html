@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">LOCAL PROMPT LIBRARY</p><h1>Prompt Builder</h1><p class="subtle">項目を埋めて、プロンプトを組み立てる。</p></div>
+      <button id="connectButton" class="button button-dark" type="button">database フォルダを選択</button>
+    </header>
+    <div id="status" class="status" role="status" aria-live="polite">保存先が未選択です。まず database フォルダを選択してください。</div>
+
+    <main class="layout">
+      <section class="panel builder" aria-labelledby="builderHeading">
+        <div class="panel-heading"><div><p class="eyebrow">COMPOSE</p><h2 id="builderHeading">プロンプトを作成</h2></div></div>
+        <div class="row">
+          <label class="field-label" for="genreSelect">保存先ジャンル</label>
+          <div class="inline"><select id="genreSelect" disabled></select><button id="addGenreButton" class="button button-light" type="button" disabled>＋ ジャンル</button></div>
+        </div>
+        <div class="row">
+          <label class="field-label" for="folderSelect">作業フォルダ（日付_作業内容）</label>
+          <div class="inline"><select id="folderSelect" disabled></select><button id="addFolderButton" class="button button-light" type="button" disabled>＋ 作業フォルダ</button></div>
+        </div>
+        <fieldset class="role-group"><legend class="field-label">AIの役割</legend><div id="roleOptions" class="radio-options"></div></fieldset>
+        <div class="section-title"><h3>入力項目</h3><button id="addFieldButton" class="text-button" type="button" disabled>＋ 項目を追加</button></div>
+        <div id="fields"></div>
+        <div class="section-title options-title"><h3>追加指示</h3></div>
+        <label class="check-row"><input id="askQuestions" type="checkbox" checked><span>情報不足の場合は逆質問させる</span></label>
+        <label class="check-row"><input id="citeSources" type="checkbox"><span>根拠・出典を明記させる</span></label>
+        <div class="preview-heading"><h3>生成されたプロンプト</h3><span id="charCount">0文字</span></div>
+        <pre id="promptPreview" class="preview"></pre>
+        <div class="actions"><button id="copyButton" class="button button-dark" type="button">プロンプトをコピー</button></div>
+        <div class="save-row"><input id="promptTitle" type="text" maxlength="100" placeholder="保存するタイトル（省略可）" aria-label="保存するタイトル"><button id="saveButton" class="button button-accent" type="button" disabled>履歴に保存</button></div>
+      </section>
+
+      <aside class="panel history" aria-labelledby="historyHeading">
+        <div class="panel-heading"><div><p class="eyebrow">LIBRARY</p><h2 id="historyHeading">保存したプロンプト</h2></div><div class="history-heading-actions"><span id="historyCount" class="count">0件</span><button id="refreshButton" class="text-button" type="button" disabled>再読み込み</button></div></div>
+        <input id="historySearch" type="search" placeholder="タイトル・本文を検索" aria-label="履歴を検索" disabled>
+        <div id="historyList" class="history-list"><p class="empty">保存先を選択すると履歴が表示されます。</p></div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="genreDialog"><form id="genreForm" class="dialog-content"><h2>ジャンルを追加</h2><p>次の番号を付けたフォルダを database 内に作成します。</p><label for="genreName">ジャンル名</label><input id="genreName" maxlength="40" required placeholder="例：調査"><div class="dialog-actions"><button class="button button-light" type="button" data-close="genreDialog">キャンセル</button><button class="button button-dark" type="submit">追加</button></div></form></dialog>
+  <dialog id="folderDialog"><form id="folderForm" class="dialog-content"><h2>作業フォルダを作成</h2><p>選択中のジャンル内に「日付_作業内容」のフォルダを作成します。</p><label for="folderName">フォルダ名</label><input id="folderName" maxlength="80" required aria-describedby="folderNameHint"><small id="folderNameHint">例：20261202_プロンプトビルダー用</small><div class="dialog-actions"><button class="button button-light" type="button" data-close="folderDialog">キャンセル</button><button class="button button-dark" type="submit">作成</button></div></form></dialog>
+  <dialog id="fieldDialog"><form id="fieldForm" class="dialog-content"><h2 id="fieldDialogHeading">項目を追加</h2><label for="fieldName">項目名</label><input id="fieldName" maxlength="50" required placeholder="例：対象読者"><label for="fieldType">入力形式</label><select id="fieldType"><option value="textarea">複数行テキスト</option><option value="text">一行テキスト</option><option value="checkbox">チェック項目</option></select><label for="fieldPlaceholder">入力例（任意）</label><input id="fieldPlaceholder" maxlength="120" placeholder="例：初心者向け"><div class="dialog-actions"><button class="button button-light" type="button" data-close="fieldDialog">キャンセル</button><button class="button button-dark" type="submit">保存</button></div></form></dialog>
+</body>
+</html>
